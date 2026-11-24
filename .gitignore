@@ -1,12 +1,5 @@
-# Verilog waveform files
-/sim/*.vcd
-/sim/*.vcd.*
+# Verilog sim folder ignored
+/sim/
 
-# Cadence/Xcelium generated files
-/sim/xcelium.d/
-/sim/INCA_libs/
-/sim/*.shm/
-/sim/*.log
-/sim/*.history
-/sim/*.key
-/sim/*.diag
+# To ignore temporary files
+*.nfs*
