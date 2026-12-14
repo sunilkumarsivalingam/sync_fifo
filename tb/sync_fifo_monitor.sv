@@ -17,7 +17,7 @@ class sync_fifo_monitor;
         forever begin
             @(posedge fifo_intf.clk) begin
                 if(fifo_intf.txn_valid) begin
-                    trn = new();
+                    trn = new("Monitor");
                     
                     trn.data_in = fifo_intf.data_in;
                     trn.wr_en = fifo_intf.wr_en;

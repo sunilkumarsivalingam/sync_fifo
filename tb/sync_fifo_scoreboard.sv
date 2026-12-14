@@ -34,21 +34,28 @@ class sync_fifo_scoreboard;
                             trn_actual.full,
                             trn_actual.empty
                         );
+                        
             end
             else begin
                     fail_count++;
-                    $display(
-                        "FAIL: expected data_out=0x%0h full=%0b empty=%0b | actual data_out=0x%0h full=%0b empty=%0b",
-                        trn_expected.data_out,
-                        trn_expected.full,
-                        trn_expected.empty,
-                        trn_actual.data_out,
-                        trn_actual.full,
-                        trn_actual.empty
-                    );   
+                    print_comparison(trn_expected, trn_actual);  
             end
             checked_count++;
         end
     endtask
+
+    function print_comparison(sync_fifo_transaction expected, sync_fifo_transaction actual);
+        $display("+------------------+------------+------------+");
+        $display("| Transaction Item | Expected   | Actual     |");
+        $display("+------------------+------------+------------+");
+        $display("| reset            |    %-1b       |    %b       |", expected.reset, actual.reset);
+        $display("| wr_en            |    %-1b       |    %b       |", expected.wr_en, actual.wr_en);
+        $display("| rd_en            |    %-1b       |    %b       |", expected.rd_en, actual.rd_en);
+        $display("| data_in          |    %d     |    %d     |", expected.data_in, actual.data_in);
+        $display("| data_out         |   %d      |   %d      |", expected.data_out, actual.data_out);
+        $display("| full             |    %-1b       |    %b       |", expected.full, actual.full);
+        $display("| empty            |    %-1b       |    %b       |", expected.empty, actual.empty);
+        $display("+------------------+------------+------------+");
+    endfunction
 
 endclass

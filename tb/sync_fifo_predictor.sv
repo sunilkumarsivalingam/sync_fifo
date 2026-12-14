@@ -21,7 +21,7 @@ class sync_fifo_predictor;
 
         forever begin
             mon_prd_mbx.get(trn_p);
-            trn_s = new();
+            trn_s = new("Predictor");
 
             // Prediction for full and empty flag
             full_before = (occupancy == DEPTH);
@@ -54,6 +54,12 @@ class sync_fifo_predictor;
 
             //So that we have last known value if no write or read happens.
             trn_s.data_out = expected_data_out;
+
+            //For comparing the Input Signals
+            trn_s.reset   = trn_p.reset;
+            trn_s.wr_en   = trn_p.wr_en;
+            trn_s.rd_en   = trn_p.rd_en;
+            trn_s.data_in = trn_p.data_in;
 
             prd_sb_mbx.put(trn_s);
         end

@@ -18,9 +18,9 @@ class sync_fifo_transaction;
 
     static int i = 0;
 
-    function new();
-        $display("Transcation %0d is Created",i);
+    function new(string name = "Synchronous FIFO Transaction");
         i++;
+        $display("Transcation %0d is Created for %s.",i,name);
     endfunction
 
     // Only even Numbers
