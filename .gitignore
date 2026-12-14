@@ -1,5 +1,9 @@
 # Verilog sim folder ignored
-/sim/
+sim/work/
+xcelium.d/
+xrun.history
+xrun.log
+.simvision/
 
 # To ignore temporary files
 *.nfs*

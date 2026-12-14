@@ -1,0 +1,12 @@
+../../rtl/sync_fifo_pkg.sv
+../../rtl/sync_fifo_intf.sv
+../../rtl/sync_fifo_top.sv
+../../tb/sync_fifo_transaction.sv
+../../tb/sync_fifo_sequence.sv
+../../tb/sync_fifo_driver.sv
+../../tb/sync_fifo_monitor.sv
+../../tb/sync_fifo_predictor.sv
+../../tb/sync_fifo_scoreboard.sv
+../../tb/sync_fifo_env.sv
+../../tb/sync_fifo_test.sv
+../../tb/sync_fifo_tb.sv
