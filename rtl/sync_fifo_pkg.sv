@@ -1,7 +1,7 @@
 package sync_fifo_pkg;
 
     //FIFO Depth
-    parameter int DEPTH = 4;
+    parameter int DEPTH = 32;
     //Size of address of each FIFO Element
     parameter int DATA_WIDTH = 8;
     

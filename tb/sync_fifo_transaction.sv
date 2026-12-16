@@ -20,13 +20,8 @@ class sync_fifo_transaction;
 
     function new(string name = "Synchronous FIFO Transaction");
         i++;
-        $display("Transcation %0d is Created for %s.",i,name);
+        $display("Transaction %0d is Created for %s.",i,name);
     endfunction
-
-    // Only even Numbers
-    constraint data_c {
-        data_in % 2 == 0;
-    }
 
     //Contraint for 60% of read and 60% write
     constraint wr_rd_c {

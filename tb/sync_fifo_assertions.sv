@@ -20,7 +20,7 @@ module sync_fifo_assertions(
 
 // Full Condition
     // Idle
-    property p_full;
+    property p_full_idle;
         @(posedge fifo_intf.clk) disable iff(fifo_intf.reset)
             (fifo_intf.full && !fifo_intf.wr_en && !fifo_intf.rd_en) |=> (fifo_intf.full && !fifo_intf.empty && $stable(fifo_intf.data_out));
     endproperty
@@ -45,7 +45,7 @@ module sync_fifo_assertions(
 
 //Empty Conditions
     // Idle
-    property p_empty;
+    property p_empty_idle;
         @(posedge fifo_intf.clk) disable iff(fifo_intf.reset)
             (fifo_intf.empty && !fifo_intf.wr_en && !fifo_intf.rd_en) |=> (fifo_intf.empty && !fifo_intf.full && $stable(fifo_intf.data_out));
     endproperty
@@ -92,9 +92,8 @@ module sync_fifo_assertions(
     // Simultaneous Read & Write
     property p_par_occ_simultaneous;
         @(posedge fifo_intf.clk) disable iff(fifo_intf.reset)
-            (!fifo_intf.full && !fifo_intf.empty && fifo_intf.wr_en && fifo_intf.rd_en) |=> (!fifo_intf.empty && fifo_intf.full && !$isunknown(fifo_intf.data_out));
+            (!fifo_intf.full && !fifo_intf.empty && fifo_intf.wr_en && fifo_intf.rd_en) |=> (!fifo_intf.empty && !fifo_intf.full && !$isunknown(fifo_intf.data_out));
     endproperty
-
 
 //Assertions
     a_reset:
@@ -104,8 +103,85 @@ module sync_fifo_assertions(
             display_report(fifo_intf.full, fifo_intf.empty, fifo_intf.data_out, "p_reset");
         end
 
-    a_full:
-        assert property(p_full)
+    a_full_idle:
+        assert property(p_full_idle)
+        else begin
+            assertion_fail_count++;
+            display_report(fifo_intf.full, fifo_intf.empty, fifo_intf.data_out, "p_full");
+        end
+
+    a_full_wr:
+        assert property(p_full_wr)
+        else begin
+            assertion_fail_count++;
+            display_report(fifo_intf.full, fifo_intf.empty, fifo_intf.data_out, "p_full");
+        end
+
+    a_full_rd:
+        assert property(p_full_rd)
+        else begin
+            assertion_fail_count++;
+            display_report(fifo_intf.full, fifo_intf.empty, fifo_intf.data_out, "p_full");
+        end
+
+    a_full_simultaneous:
+        assert property(p_full_simultaneous)
+        else begin
+            assertion_fail_count++;
+            display_report(fifo_intf.full, fifo_intf.empty, fifo_intf.data_out, "p_full");
+        end
+
+    a_empty_idle:
+        assert property(p_empty_idle)
+        else begin
+            assertion_fail_count++;
+            display_report(fifo_intf.full, fifo_intf.empty, fifo_intf.data_out, "p_full");
+        end
+
+    a_empty_wr:
+        assert property(p_empty_wr)
+        else begin
+            assertion_fail_count++;
+            display_report(fifo_intf.full, fifo_intf.empty, fifo_intf.data_out, "p_full");
+        end
+
+    a_empty_rd:
+        assert property(p_empty_rd)
+        else begin
+            assertion_fail_count++;
+            display_report(fifo_intf.full, fifo_intf.empty, fifo_intf.data_out, "p_full");
+        end
+
+    a_empty_simultaneous:
+        assert property(p_empty_simultaneous)
+        else begin
+            assertion_fail_count++;
+            display_report(fifo_intf.full, fifo_intf.empty, fifo_intf.data_out, "p_full");
+        end
+
+    a_par_occ:
+        assert property(p_par_occ)
+        else begin
+            assertion_fail_count++;
+            display_report(fifo_intf.full, fifo_intf.empty, fifo_intf.data_out, "p_full");
+        end
+
+    a_par_occ_wr:
+        assert property(p_par_occ_wr)
+        else begin
+            assertion_fail_count++;
+            display_report(fifo_intf.full, fifo_intf.empty, fifo_intf.data_out, "p_full");
+        end
+
+    a_par_occ_rd:
+        assert property(p_par_occ_rd)
+        else begin
+            assertion_fail_count++;
+            display_report(fifo_intf.full, fifo_intf.empty, fifo_intf.data_out, "p_full");
+        end
+
+    a_par_occ_simultaneous:
+        assert property(p_par_occ_simultaneous)
         else begin
             assertion_fail_count++;
             display_report(fifo_intf.full, fifo_intf.empty, fifo_intf.data_out, "p_full");

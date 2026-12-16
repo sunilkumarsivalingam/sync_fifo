@@ -24,6 +24,5 @@ xrun \
     -covworkdir "${RUN_DIR}/cov_work" \
     -covscope sync_fifo \
     -covtest assertion_run \
-    +TEST_NAME=sanity_test \
-    +NUM_TRANSACTIONS=20 \
-    -l "${RUN_DIR}/xrun.log"
+    -l "${RUN_DIR}/xrun.log" \
+    "$@"
