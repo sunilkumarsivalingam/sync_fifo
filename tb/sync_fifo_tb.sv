@@ -12,7 +12,12 @@ module sync_fifo_tb;
         .fifo_intf(fifo_intf)
     );
 
-    sync_fifo_test test;
+    //DUT Instantiation for Assertions
+    sync_fifo_assertions sync_fifo_assertions_i(
+        .fifo_intf(fifo_intf)
+    );
+
+    sync_fifo_test test = null;
     int unsigned transaction_count;
     string test_name;
 

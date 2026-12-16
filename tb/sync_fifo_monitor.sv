@@ -3,11 +3,19 @@ class sync_fifo_monitor;
     virtual sync_fifo_intf.TB fifo_intf;
     mailbox #(sync_fifo_transaction) mon_prd_mbx;
     mailbox #(sync_fifo_transaction) mon_sb_mbx;
+    mailbox #(sync_fifo_transaction) mon_cov_mbx;
 
-    function new(virtual sync_fifo_intf.TB vif, mailbox #(sync_fifo_transaction) inc_mbx_p, mailbox #(sync_fifo_transaction) inc_mbx_s);
+    function new(
+            virtual sync_fifo_intf.TB vif, 
+            mailbox #(sync_fifo_transaction) inc_mbx_p, 
+            mailbox #(sync_fifo_transaction) inc_mbx_s, 
+            mailbox #(sync_fifo_transaction) inc_mbx_c
+        );
         fifo_intf = vif;
         mon_prd_mbx = inc_mbx_p;
         mon_sb_mbx = inc_mbx_s;
+        mon_cov_mbx = inc_mbx_c;
+
     endfunction
 
     task run();
@@ -34,6 +42,7 @@ class sync_fifo_monitor;
 
                     mon_prd_mbx.put(trn);
                     mon_sb_mbx.put(trn);
+                    mon_cov_mbx.put(trn);
                 end
             end
         end
